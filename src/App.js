@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation 
 import ArticleComparison from './components/articles/ArticleComparison';
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import FactCheckPage from "./pages/FactCheckPage";
-import { ThemeProvider } from "./context/ThemeContext";
+import { ThemeProvider, useTheme } from "./context/ThemeContext"; // Added useTheme
 import "./App.css";
 
 // PAGE IMPORTS
@@ -21,22 +21,68 @@ import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import AccountPage from "./pages/AccountPage";
 
+// NEW: Import SubMenu component
+import SubMenu from "./components/SubMenu";
+
 function AppContent() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [trendingTopics, setTrendingTopics] = useState([]);
-  const [currentTheme, setCurrentTheme] = useState('light');
   const [currentLocation, setCurrentLocation] = useState('Canada Edition');
   const [currentDate, setCurrentDate] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [headerActiveTab, setHeaderActiveTab] = useState('home');
   const navigate = useNavigate();
   const location = useLocation();
   const { user, logout, loading } = useAuth();
+  const { theme, changeTheme, isDark, isLight, isAuto } = useTheme(); // Use theme context
 
   // Check which page we're on
   const isLoginPage = location.pathname === '/login' || location.pathname === '/signup';
   const isBiasProfilePage = location.pathname === '/bias-profile';
   const isAccountPage = location.pathname === '/account';
+  const isForYouPage = location.pathname === '/for-you';
+  const isLocalPage = location.pathname === '/local';
+
+  // Handle header tab clicks
+  const handleHeaderTabClick = (tab) => {
+    setHeaderActiveTab(tab);
+    
+    if (tab === 'home') {
+      navigate('/');
+    } else if (tab === 'myaccount') {
+      navigate('/account');
+    } else if (tab === 'mybias') {
+      navigate('/account?tab=mybias');
+    } else if (tab === 'notifications') {
+      navigate('/account?tab=notifications');
+    } else if (tab === 'discover') {
+      navigate('/account?tab=discover');
+    }
+  };
+
+  // Set active tab based on current route
+  useEffect(() => {
+    if (location.pathname === '/') {
+      setHeaderActiveTab('home');
+    } else if (location.pathname === '/for-you') {
+      setHeaderActiveTab('for-you');
+    } else if (location.pathname === '/local') {
+      setHeaderActiveTab('local');
+    } else if (location.pathname === '/account') {
+      const urlParams = new URLSearchParams(location.search);
+      const tab = urlParams.get('tab');
+      if (tab === 'mybias') {
+        setHeaderActiveTab('mybias');
+      } else if (tab === 'notifications') {
+        setHeaderActiveTab('notifications');
+      } else if (tab === 'discover') {
+        setHeaderActiveTab('discover');
+      } else {
+        setHeaderActiveTab('myaccount');
+      }
+    }
+  }, [location]);
 
   // Progressive scroll detection - only for non-login pages
   useEffect(() => {
@@ -133,10 +179,6 @@ function AppContent() {
     }
   };
 
-  const handleThemeChange = (theme) => {
-    setCurrentTheme(theme);
-  };
-
   const handleLocationChange = () => {
     console.log('Location change triggered');
   };
@@ -160,7 +202,7 @@ function AppContent() {
   const mainNavTransform = `translateY(${-scrollProgress * 40}px)`;
 
   return (
-    <div className={`App ${isLoginPage ? 'login-page-only' : ''} ${isAccountPage ? 'account-page-active' : ''}`}>
+    <div className={`App ${isLoginPage ? 'login-page-only' : ''} ${isAccountPage ? 'account-page-active' : ''} ${isForYouPage ? 'for-you-page-active' : ''} ${isLocalPage ? 'local-page-active' : ''}`}>
       {/* SHOW DIFFERENT HEADERS BASED ON PAGE */}
       {!isLoginPage && (
         <>
@@ -174,11 +216,36 @@ function AppContent() {
                   </div>
                   <div className="braid-right">
                     <nav className="braid-nav">
-                      <Link to="/" className="braid-nav-link">BacktoHome</Link>
-                      <Link to="/account" className="braid-nav-link">MyAccount</Link>
-                      <Link to="/bias-profile" className="braid-nav-link">MyNewsBias</Link>
-                      <Link to="/alerts" className="braid-nav-link">Alerts</Link>
-                      <Link to="/discover" className="braid-nav-link">Discover Topics</Link>
+                      <button 
+                        className={`braid-nav-link ${headerActiveTab === 'home' ? 'active' : ''}`}
+                        onClick={() => handleHeaderTabClick('home')}
+                      >
+                        ← Back to Home
+                      </button>
+                      <button 
+                        className={`braid-nav-link ${headerActiveTab === 'myaccount' ? 'active' : ''}`}
+                        onClick={() => handleHeaderTabClick('myaccount')}
+                      >
+                        My Account
+                      </button>
+                      <button 
+                        className={`braid-nav-link ${headerActiveTab === 'mybias' ? 'active' : ''}`}
+                        onClick={() => handleHeaderTabClick('mybias')}
+                      >
+                        My News Bias
+                      </button>
+                      <button 
+                        className={`braid-nav-link ${headerActiveTab === 'notifications' ? 'active' : ''}`}
+                        onClick={() => handleHeaderTabClick('notifications')}
+                      >
+                        Notifications
+                      </button>
+                      <button 
+                        className={`braid-nav-link ${headerActiveTab === 'discover' ? 'active' : ''}`}
+                        onClick={() => handleHeaderTabClick('discover')}
+                      >
+                        Discover Topics
+                      </button>
                     </nav>
                   </div>
                 </div>
@@ -206,20 +273,20 @@ function AppContent() {
                     <span className="theme-label">Theme:</span>
                     <div className="theme-options">
                       <span 
-                        className={`theme-option ${currentTheme === 'light' ? 'active' : ''}`}
-                        onClick={() => handleThemeChange('light')}
+                        className={`theme-option ${theme === 'light' ? 'active' : ''}`}
+                        onClick={() => changeTheme('light')}
                       >
                         Light
                       </span>
                       <span 
-                        className={`theme-option ${currentTheme === 'dark' ? 'active' : ''}`}
-                        onClick={() => handleThemeChange('dark')}
+                        className={`theme-option ${theme === 'dark' ? 'active' : ''}`}
+                        onClick={() => changeTheme('dark')}
                       >
                         Dark
                       </span>
                       <span 
-                        className={`theme-option ${currentTheme === 'auto' ? 'active' : ''}`}
-                        onClick={() => handleThemeChange('auto')}
+                        className={`theme-option ${theme === 'auto' ? 'active' : ''}`}
+                        onClick={() => changeTheme('auto')}
                       >
                         Auto
                       </span>
@@ -254,9 +321,24 @@ function AppContent() {
                       TruthLens
                     </div>
                     <nav className="primary-nav">
-                      <Link to="/" className="nav-item">Home</Link>
-                      <Link to="/local" className="nav-item">Local</Link>
-                      <Link to="/for-you" className="nav-item">For You</Link>
+                      <button 
+                        className={`nav-item ${headerActiveTab === 'home' ? 'active' : ''}`}
+                        onClick={() => handleHeaderTabClick('home')}
+                      >
+                        Home
+                      </button>
+                      <Link 
+                        to="/local" 
+                        className={`nav-item ${headerActiveTab === 'local' ? 'active' : ''}`}
+                      >
+                        Local
+                      </Link>
+                      <Link 
+                        to="/for-you" 
+                        className={`nav-item ${headerActiveTab === 'for-you' ? 'active' : ''}`}
+                      >
+                        For You
+                      </Link>
                     </nav>
                   </div>
 
@@ -280,7 +362,10 @@ function AppContent() {
                           <button className="auth-button subscribe" onClick={handleSubscribe}>
                             Subscribe
                           </button>
-                          <button className="auth-button my-account" onClick={handleMyAccount}>
+                          <button 
+                            className={`auth-button my-account ${headerActiveTab === 'myaccount' ? 'active' : ''}`}
+                            onClick={() => handleHeaderTabClick('myaccount')}
+                          >
                             My Account
                           </button>
                         </>
@@ -308,8 +393,8 @@ function AppContent() {
                 <div 
                   className={`trending-topics-bar ${scrollProgress > 0.1 ? 'sticky' : ''}`}
                   style={{
-                    background: scrollProgress > 0.1 ? '#1a1a1a' : '#141414',
-                    borderBottom: scrollProgress > 0.1 ? '1px solid #333' : '1px solid #333',
+                    background: scrollProgress > 0.1 ? 'var(--bg-secondary)' : 'var(--bg-primary)',
+                    borderBottom: scrollProgress > 0.1 ? '1px solid var(--border-color)' : '1px solid var(--border-color)',
                     position: scrollProgress > 0.1 ? 'fixed' : 'static',
                     top: 0,
                     left: 0,
@@ -331,6 +416,13 @@ function AppContent() {
                       ))}
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* NEW: SUB MENU - ONLY SHOWS ON FOR YOU PAGE */}
+              {isForYouPage && (
+                <div className="sub-menu-container">
+                  <SubMenu />
                 </div>
               )}
             </div>
@@ -358,9 +450,10 @@ function AppContent() {
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/fact-check" element={<FactCheckPage />} />
           <Route path="/compare" element={<ArticleComparison />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/alerts" element={<div className="coming-soon">Alerts - Coming Soon</div>} />
-          <Route path="/discover" element={<div className="coming-soon">Discover Topics - Coming Soon</div>} />
+          <Route 
+            path="/account" 
+            element={<AccountPage activeTab={headerActiveTab} />} 
+          />
         </Routes>
       </div>
 
@@ -373,7 +466,15 @@ function AppContent() {
           <button className="close-btn" onClick={closeSidebar}>×</button>
 
           <div className="sidebar-section">
-            <Link to="/" className="sidebar-item" onClick={closeSidebar}>Home</Link>
+            <button 
+              className="sidebar-item" 
+              onClick={() => {
+                navigate('/');
+                closeSidebar();
+              }}
+            >
+              Home
+            </button>
           </div>
           <hr className="sidebar-divider" />
 
@@ -386,25 +487,33 @@ function AppContent() {
                     <span className="sidebar-bias-tag">{user.biasLabel}</span>
                   )}
                 </div>
-                <div className="sidebar-item" onClick={handleMyAccount}>My Account</div>
-                <div className="sidebar-item" onClick={handleSubscribe}>Subscribe</div>
-                <div className="sidebar-item" onClick={handleLogout}>Logout</div>
+                <button 
+                  className="sidebar-item" 
+                  onClick={() => {
+                    handleMyAccount();
+                    closeSidebar();
+                  }}
+                >
+                  My Account
+                </button>
+                <button className="sidebar-item" onClick={handleSubscribe}>Subscribe</button>
+                <button className="sidebar-item" onClick={handleLogout}>Logout</button>
               </>
             ) : (
               <>
-                <div className="sidebar-item" onClick={handleLogin}>Login</div>
-                <div className="sidebar-item" onClick={() => navigate('/signup')}>Sign Up</div>
-                <div className="sidebar-item" onClick={handleSubscribe}>Subscribe</div>
+                <button className="sidebar-item" onClick={handleLogin}>Login</button>
+                <button className="sidebar-item" onClick={() => navigate('/signup')}>Sign Up</button>
+                <button className="sidebar-item" onClick={handleSubscribe}>Subscribe</button>
               </>
             )}
-            <div className="sidebar-item" onClick={() => handleSidebarItemClick('World News')}>World News</div>
-            <div className="sidebar-item" onClick={() => handleSidebarItemClick('Breaking News')}>Breaking News</div>
+            <button className="sidebar-item" onClick={() => handleSidebarItemClick('World News')}>World News</button>
+            <button className="sidebar-item" onClick={() => handleSidebarItemClick('Breaking News')}>Breaking News</button>
           </div>
           <hr className="sidebar-divider" />
 
           <div className="sidebar-section">
-            <div className="sidebar-item" onClick={() => handleSidebarItemClick('Website Settings')}>Website Settings</div>
-            <div className="sidebar-item" onClick={() => handleSidebarItemClick('Contact')}>Contact</div>
+            <button className="sidebar-item" onClick={() => handleSidebarItemClick('Website Settings')}>Website Settings</button>
+            <button className="sidebar-item" onClick={() => handleSidebarItemClick('Contact')}>Contact</button>
           </div>
           <hr className="sidebar-divider" />
 
@@ -451,7 +560,7 @@ function AppContent() {
               arrowDirection="left" 
               onItemClick={handleSidebarItemClick}
             />
-            <div 
+            <button 
               className="sidebar-item" 
               onClick={() => {
                 navigate("/fact-check");
@@ -459,7 +568,7 @@ function AppContent() {
               }}
             >
               Fact Checker
-            </div>
+            </button>
           </div>
         </div>
       )}

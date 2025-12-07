@@ -1,256 +1,243 @@
+/* ForYouPage.css - Simplified Version */
 .for-you-page {
-  max-width: 1200px;
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.for-you-content {
+  max-width: 800px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 20px 20px 40px; /* Reduced top padding */
 }
 
-.personalized-header {
+/* Page Header (only shown for non-logged in users) */
+.page-header {
   text-align: center;
-  margin-bottom: 40px;
-  padding: 30px 20px;
-  background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
-  border-radius: 16px;
-  color: white;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #222222;
 }
 
-.personalized-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+.page-header h1 {
+  font-size: 32px;
   font-weight: 700;
-  color: white;
+  margin: 0 0 12px 0;
+  color: #ffffff;
 }
 
-.personalized-header p {
-  font-size: 1.1rem;
-  opacity: 0.9;
-  margin-bottom: 15px;
-  color: #e2e8f0;
+.page-description {
+  font-size: 16px;
+  color: #aaaaaa;
+  margin: 0;
+  line-height: 1.5;
 }
 
-.bias-profile-display {
-  margin-top: 20px;
-  padding: 15px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.bias-info {
-  font-size: 1rem;
-  color: white;
-}
-
-.bias-info strong {
-  color: #90cdf4;
-}
-
-.bias-description {
-  opacity: 0.9;
-  font-weight: normal;
-  color: #e2e8f0;
-}
-
-.personalized-news {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  gap: 24px;
-  margin-bottom: 40px;
-}
-
-.news-card {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.news-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.personalized-card {
-  border-left: 4px solid #2b6cb0;
-  position: relative;
-  overflow: hidden;
-}
-
-.personalized-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #1a365d 0%, #2b6cb0 100%);
-}
-
-.card-header {
+/* Sign In Section */
+.signin-section {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+  justify-content: center;
 }
 
-.bias-tag {
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: 1px solid;
-}
-
-.bias-progressive { 
-  background: #ebf8ff; 
-  color: #2b6cb0; 
-  border-color: #bee3f8;
-}
-.bias-conservative { 
-  background: #fff5f5; 
-  color: #c53030; 
-  border-color: #fed7d7;
-}
-.bias-centrist { 
-  background: #faf5ff; 
-  color: #6b46c1; 
-  border-color: #e9d8fd;
-}
-.bias-lean-left { 
-  background: #f0fff4; 
-  color: #276749; 
-  border-color: #c6f6d5;
-}
-.bias-lean-right { 
-  background: #fffaf0; 
-  color: #dd6b20; 
-  border-color: #feebc8;
-}
-
-.match-score {
-  background: #38a169;
-  color: white;
-  padding: 4px 10px;
+.signin-card {
+  background: #111111;
+  border: 1px solid #222222;
   border-radius: 8px;
-  font-size: 0.8rem;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.signin-card h2 {
+  font-size: 24px;
   font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+  line-height: 1.3;
 }
 
-.category-badge {
-  display: inline-block;
-  background: #ebf8ff;
-  color: #2b6cb0;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.8rem;
+.signin-card p {
+  font-size: 16px;
+  color: #aaaaaa;
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+}
+
+.signin-button {
+  background: #FFD700;
+  color: #000000;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-size: 16px;
   font-weight: 600;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: 1px solid #bee3f8;
+  cursor: pointer;
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 24px;
+  transition: background-color 0.2s ease;
 }
 
-.news-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 12px;
-  color: #2d3748;
-  line-height: 1.4;
-  font-weight: 600;
+.signin-button:hover {
+  background: #ffed4e;
 }
 
-.news-card p {
-  color: #4a5568;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  font-size: 0.95rem;
+.signin-note {
+  font-size: 14px;
+  color: #888888;
+  margin: 0;
+  font-style: italic;
 }
 
-.card-footer {
+/* Empty State Styles - Moved up */
+.empty-feed-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #e2e8f0;
+  min-height: calc(100vh - 200px); /* Adjusted */
+  padding: 40px 20px; /* Added more padding on top */
 }
 
-.source {
-  font-weight: 600;
-  color: #2b6cb0;
-  font-size: 0.9rem;
-}
-
-.timestamp {
-  color: #718096;
-  font-size: 0.8rem;
-}
-
-.personalization-note {
-  margin-top: 15px;
-  padding: 10px;
-  background: #f0fff4;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  color: #276749;
-  text-align: center;
-  border: 1px solid #c6f6d5;
-  font-weight: 500;
-}
-
-.personalization-tips {
-  background: #f7fafc;
-  padding: 30px;
+.empty-feed-card {
+  background: #111111;
+  border: 1px solid #222222;
   border-radius: 12px;
+  padding: 60px 40px;
+  width: 100%;
+  max-width: 500px;
   text-align: center;
-  margin-top: 40px;
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-.personalization-tips h3 {
-  color: #2d3748;
-  margin-bottom: 15px;
-  font-size: 1.3rem;
+.empty-state-icon {
+  font-size: 64px;
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+
+.empty-feed-card h2 {
+  font-size: 28px;
   font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+  line-height: 1.3;
 }
 
-.personalization-tips p {
-  color: #4a5568;
-  line-height: 1.6;
-  max-width: 600px;
-  margin: 0 auto;
-  font-size: 0.95rem;
+.empty-state-description {
+  font-size: 16px;
+  color: #aaaaaa;
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.loading {
-  text-align: center;
-  padding: 60px 20px;
-  font-size: 1.2rem;
-  color: #718096;
+.choose-story-btn {
+  background: #FFD700;
+  color: #000000;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 24px;
+  min-width: 240px;
 }
 
+.choose-story-btn:hover {
+  background: #ffed4e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+
+.empty-state-note {
+  font-size: 14px;
+  color: #888888;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive adjustments */
 @media (max-width: 768px) {
-  .for-you-page {
-    padding: 15px;
+  .for-you-content {
+    padding: 20px 16px;
   }
   
-  .personalized-news {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .page-header h1 {
+    font-size: 28px;
   }
   
-  .personalized-header h1 {
-    font-size: 2rem;
+  .page-description {
+    font-size: 14px;
   }
   
-  .card-header {
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-start;
+  .signin-card {
+    padding: 32px 24px;
+  }
+  
+  .signin-card h2 {
+    font-size: 20px;
+  }
+  
+  .signin-card p {
+    font-size: 14px;
+  }
+  
+  .signin-button {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+  
+  .empty-feed-container {
+    min-height: calc(100vh - 160px);
+    padding: 10px;
+  }
+  
+  .empty-feed-card {
+    padding: 40px 24px;
+    max-width: 100%;
+  }
+  
+  .empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+  
+  .empty-feed-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  
+  .empty-state-description {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  
+  .choose-story-btn {
+    padding: 14px 32px;
+    font-size: 16px;
+    min-width: 200px;
   }
 }
+
+@media (max-width: 480px) {
+  .choose-story-btn {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .empty-feed-card {
+    padding: 32px 20px;
+  }
+  
+  .empty-feed-container {
+    margin-top: -20px;
+  }
+}
+
