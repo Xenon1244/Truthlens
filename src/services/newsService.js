@@ -1,13 +1,13 @@
-// newsService.js - Complete API Service
+﻿// newsService.js - Complete API Service
 
 // API Configuration
 const API_CONFIG = {
   gnews: {
-    key: process.env.REACT_APP_GNEWS_API_KEY || '9e498d0b494baaf84956a568df49671b',
+    key: process.env.REACT_APP_GNEWS_API_KEY || '',
     baseUrl: 'https://gnews.io/api/v4'
   },
   newsapi: {
-    key: process.env.REACT_APP_NEWSAPI_KEY || '7867cb2cdbbd41ca9d05af42b51e1888',
+    key: process.env.REACT_APP_NEWSAPI_KEY || '',
     baseUrl: 'https://newsapi.org/v2'
   }
 };

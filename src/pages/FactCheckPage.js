@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './FactCheckPage.css';
@@ -15,7 +15,7 @@ const FactCheckPage = () => {
   const location = useLocation();
 
   // Get your free token from: https://huggingface.co/settings/tokens
-  const HUGGING_FACE_TOKEN = process.env.REACT_APP_HUGGING_FACE_TOKEN || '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';
+  const HUGGING_FACE_TOKEN = process.env.REACT_APP_HUGGING_FACE_TOKEN || '';
 
   const articleContext = location.state?.articleContext;
   const articleTitle = location.state?.articleTitle;
@@ -34,7 +34,7 @@ const FactCheckPage = () => {
   }, [articleContext, articleTitle, articleContent]);
 
   const analyzeWithHuggingFace = async (claimText) => {
-    if (!HUGGING_FACE_TOKEN || HUGGING_FACE_TOKEN === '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') {
+    if (!HUGGING_FACE_TOKEN || HUGGING_FACE_TOKEN === '') {
       throw new Error('Hugging Face token not configured');
     }
 
@@ -227,7 +227,7 @@ const FactCheckPage = () => {
         explanation: patternResult.explanation,
         sources: patternResult.sources,
         riskFactors: patternResult.riskFactors,
-        aiAnalysis: aiResult ? "🤖 Advanced AI Analysis: Processed with Hugging Face model" : "🤖 Basic AI Analysis: " + patternResult.aiNote,
+        aiAnalysis: aiResult ? "ðŸ¤– Advanced AI Analysis: Processed with Hugging Face model" : "ðŸ¤– Basic AI Analysis: " + patternResult.aiNote,
         provider: aiResult ? "hugging-face" : "pattern-analysis",
         disclaimer: aiResult ? "Using Hugging Face AI model analysis" : "Using advanced pattern recognition - enable AI for enhanced analysis",
         huggingFaceResult: aiResult
@@ -249,9 +249,9 @@ const FactCheckPage = () => {
         explanation: patternResult.explanation,
         sources: patternResult.sources,
         riskFactors: patternResult.riskFactors,
-        aiAnalysis: "🤖 Basic Analysis: " + patternResult.aiNote,
+        aiAnalysis: "ðŸ¤– Basic Analysis: " + patternResult.aiNote,
         provider: "fallback",
-        disclaimer: "⚠️ Limited analysis mode - using intelligent pattern matching"
+        disclaimer: "âš ï¸ Limited analysis mode - using intelligent pattern matching"
       };
       setResults(finalResult);
       saveToHistory(finalResult);
@@ -288,15 +288,15 @@ const FactCheckPage = () => {
     <div className="fact-check-page">
       <div className="fact-check-header">
         <button className="back-button" onClick={() => navigate(-1)}>
-          ← Back
+          â† Back
         </button>
         <h1>TruthLens AI Fact Checker</h1>
         {articleContext && (
           <div className="article-context-badge">
-            🔍 Checking specific article
+            ðŸ” Checking specific article
           </div>
         )}
-        <p>Powered by Advanced AI • Verify claims and check information accuracy</p>
+        <p>Powered by Advanced AI â€¢ Verify claims and check information accuracy</p>
       </div>
 
       <div className="fact-check-container">
@@ -316,7 +316,7 @@ const FactCheckPage = () => {
               {useAIAnalysis ? 
                 (HUGGING_FACE_TOKEN && HUGGING_FACE_TOKEN !== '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' ? 
                  'Advanced AI analysis enabled' : 
-                 '⚠️ Configure Hugging Face token in environment variables') : 
+                 'âš ï¸ Configure Hugging Face token in environment variables') : 
                 'Using pattern analysis only'}
             </span>
           </div>
@@ -334,7 +334,7 @@ const FactCheckPage = () => {
               disabled={loading || !claim.trim()}
               className="check-btn"
             >
-              {loading ? '🤖 AI Analyzing...' : '🔍 AI Fact Check'}
+              {loading ? 'ðŸ¤– AI Analyzing...' : 'ðŸ” AI Fact Check'}
             </button>
           </div>
           
@@ -349,12 +349,12 @@ const FactCheckPage = () => {
           <div className="results-section">
             {results.disclaimer && (
               <div className={`disclaimer ${results.provider === 'fallback' ? 'fallback-warning' : ''}`}>
-                ⚠️ {results.disclaimer}
+                âš ï¸ {results.disclaimer}
               </div>
             )}
             
             <div className="ai-analysis-badge">
-              🤖 Powered by TruthLens AI • {results.provider === 'hugging-face' ? 'Advanced AI Model' : 'Pattern Analysis'}
+              ðŸ¤– Powered by TruthLens AI â€¢ {results.provider === 'hugging-face' ? 'Advanced AI Model' : 'Pattern Analysis'}
             </div>
             
             <div className={`verdict verdict-${results.verdict.toLowerCase().replace(' ', '-')}`}>
@@ -372,7 +372,7 @@ const FactCheckPage = () => {
 
             {results.riskFactors && results.riskFactors.length > 0 && (
               <div className="risk-factors">
-                <h4>⚠️ Risk Factors</h4>
+                <h4>âš ï¸ Risk Factors</h4>
                 <div className="risk-tags">
                   {results.riskFactors.map((factor, index) => (
                     <span key={index} className="risk-tag">{factor}</span>
@@ -383,7 +383,7 @@ const FactCheckPage = () => {
 
             {results.aiAnalysis && (
               <div className="ai-analysis">
-                <h4>🤖 AI Analysis</h4>
+                <h4>ðŸ¤– AI Analysis</h4>
                 <p>{results.aiAnalysis}</p>
               </div>
             )}
@@ -406,7 +406,7 @@ const FactCheckPage = () => {
                     </div>
                     <p className="source-explanation">{source.explanation}</p>
                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="source-link">
-                      View Source →
+                      View Source â†’
                     </a>
                   </div>
                 ))}
@@ -445,7 +445,7 @@ const FactCheckPage = () => {
 
         {!results && (
           <div className="tips-section">
-            <h3>🤖 AI Fact Checking Tips</h3>
+            <h3>ðŸ¤– AI Fact Checking Tips</h3>
             <div className="tips-list">
               <div className="tip">
                 <strong>Be Specific:</strong> AI works best with clear, specific claims
