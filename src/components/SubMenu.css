@@ -1,0 +1,111 @@
+/* SubMenu.css - Centered Menu */
+.sub-menu {
+  background-color: #0a0a0a;
+  border-bottom: 1px solid #333;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: transform 0.001s ease-in-out;
+}
+
+/* Hide sub-menu when scrolling down, show when scrolling up */
+.sub-menu.hidden {
+  transform: translateY(-100%);
+}
+
+.sub-menu-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center; /* Center the menu */
+  padding: 0 20px;
+  height: 50px;
+}
+
+.sub-menu-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center items horizontally */
+  gap: 32px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sub-menu-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sub-menu-item {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 14px 0;
+  position: relative;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.sub-menu-item:hover {
+  color: #ffffff;
+}
+
+.sub-menu-item.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sub-menu-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #FFD700;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .sub-menu-container {
+    padding: 0 16px;
+  }
+  
+  .sub-menu-nav {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sub-menu-nav {
+    gap: 20px;
+    padding-right: 10px;
+    justify-content: flex-start; /* Allow scrolling on mobile */
+  }
+  
+  .sub-menu-item {
+    font-size: 13px;
+    padding: 16px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .sub-menu-container {
+    padding: 0 12px;
+    height: 48px;
+  }
+  
+  .sub-menu-nav {
+    gap: 16px;
+  }
+  
+  .sub-menu-item {
+    font-size: 13px;
+    padding: 14px 0;
+  }
+}
